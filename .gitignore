@@ -1,0 +1,97 @@
+# ==========================================
+# 1. ARQUIVOS GERAIS E SISTEMA OPERACIONAL
+# ==========================================
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.log
+
+# ==========================================
+# 2. ANDROID / KOTLIN / GRADLE
+# ==========================================
+# Arquivos de Build
+.gradle/
+build/
+**/build/
+captures/
+
+# Saídas de compilação (APKs, AABs)
+*.apk
+*.aab
+
+# Arquivos locais e configurações do Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+local.properties
+.navigation/
+
+# Gradle Signing (Chaves de release)
+*.jks
+*.keystore
+*.p12
+
+# Crashlytics / Google Services (se adicionar depois)
+google-services.json
+
+# ==========================================
+# 3. .NET 8 BACKEND (C#)
+# ==========================================
+# Pastas de compilação
+[Bb]in/
+[Oo]bj/
+
+# Arquivos gerados pelo Visual Studio / Rider
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Configurações locais (Segredos e Connection Strings locais)
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+
+# Ferramentas do .NET e relatórios de testes
+.failedtests
+*.profs
+_ReSharper.*/
+*.dtor
+TestResults/
+.ionide/
+
+# ==========================================
+# 4. FRONTEND (ANGULAR / NODE)
+# ==========================================
+# Dependências do Node
+node_modules/
+
+# Saídas de build do Angular
+dist/
+.angular/
+
+# Logs do NPM e Yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Configurações de IDE para Web (VS Code)
+.vscode/
+
+# EditorConfig / Prettier (opcional remover se quiser commitar as regras)
+.history/
+
+# ==========================================
+# 5. DOCKER & BANCO DE DADOS
+# ==========================================
+# Se o Docker Compose mapear volumes locais para persistência do MongoDB
+.docker/
+.database-data/
+mongo-data/
+
+# Arquivos de ambiente locais (onde ficam senhas e chaves JWT de teste)
+.env
+.env.local
+.env.*.local
