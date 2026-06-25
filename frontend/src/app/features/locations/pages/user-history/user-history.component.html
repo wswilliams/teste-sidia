@@ -1,0 +1,83 @@
+<section class="page">
+  <geo-page-header [title]="user()?.name ?? 'Histórico de usuário'">
+    <a mat-stroked-button routerLink="/users">
+      <mat-icon>arrow_back</mat-icon>
+      Usuários
+    </a>
+  </geo-page-header>
+
+  <section class="section user-summary">
+    <div>
+      <span>Dados do usuário</span>
+      <strong>{{ user()?.email ?? '-' }}</strong>
+    </div>
+    <div>
+      <span>Total de posições</span>
+      <strong>{{ locations().length }}</strong>
+    </div>
+    <div>
+      <span>Última localização</span>
+      <strong>{{ latest()?.timestamp | dateTime }}</strong>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Mapa da rota</h2>
+      <p class="muted">Polyline de deslocamento com camada de intensidade geográfica</p>
+    </div>
+    <geo-route-map [locations]="locations()" [heatmap]="heatmap()" />
+  </section>
+
+  <section class="split">
+    <article class="section">
+      <div class="section-title">
+        <h2>Timeline</h2>
+        <p class="muted">Sequência temporal das posições</p>
+      </div>
+      <geo-location-timeline [locations]="locations().slice(0, 8)" />
+    </article>
+
+    <article class="section">
+      <div class="section-title">
+        <h2>Gráfico de movimentação</h2>
+        <p class="muted">Volume por dia da semana</p>
+      </div>
+      <geo-movement-chart [data]="movementByDay()" />
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Histórico</h2>
+      <p class="muted">Dados brutos para auditoria</p>
+    </div>
+
+    <div class="table-wrap">
+      <table mat-table [dataSource]="locations()">
+        <ng-container matColumnDef="timestamp">
+          <th mat-header-cell *matHeaderCellDef>Data</th>
+          <td mat-cell *matCellDef="let item">{{ item.timestamp | dateTime }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="latitude">
+          <th mat-header-cell *matHeaderCellDef>Latitude</th>
+          <td mat-cell *matCellDef="let item">{{ item.latitude }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="longitude">
+          <th mat-header-cell *matHeaderCellDef>Longitude</th>
+          <td mat-cell *matCellDef="let item">{{ item.longitude }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="accuracyMeters">
+          <th mat-header-cell *matHeaderCellDef>Precisão</th>
+          <td mat-cell *matCellDef="let item">{{ item.accuracyMeters ?? '-' }} m</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </section>
+</section>

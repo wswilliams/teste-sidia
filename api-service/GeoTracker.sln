@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.Api", "src\GeoTracker.Api\GeoTracker.Api.csproj", "{E39162F2-AC95-41F7-A677-39D3F60E89E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.Application", "src\GeoTracker.Application\GeoTracker.Application.csproj", "{27AE12B1-A90A-4AC7-B3BB-4CE865D8F23B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.Domain", "src\GeoTracker.Domain\GeoTracker.Domain.csproj", "{3CC9AFBB-B449-4721-A27F-27C5A4BD8AC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.Infrastructure", "src\GeoTracker.Infrastructure\GeoTracker.Infrastructure.csproj", "{AA0C9C84-B23B-4654-A9AF-28C60521569D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.UnitTests", "tests\GeoTracker.UnitTests\GeoTracker.UnitTests.csproj", "{65D28A28-6936-44C5-9812-E1100831C79A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoTracker.IntegrationTests", "tests\GeoTracker.IntegrationTests\GeoTracker.IntegrationTests.csproj", "{B527B3A1-1845-4D34-B5E3-F7EB8C44C991}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E39162F2-AC95-41F7-A677-39D3F60E89E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E39162F2-AC95-41F7-A677-39D3F60E89E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E39162F2-AC95-41F7-A677-39D3F60E89E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E39162F2-AC95-41F7-A677-39D3F60E89E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27AE12B1-A90A-4AC7-B3BB-4CE865D8F23B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27AE12B1-A90A-4AC7-B3BB-4CE865D8F23B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27AE12B1-A90A-4AC7-B3BB-4CE865D8F23B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27AE12B1-A90A-4AC7-B3BB-4CE865D8F23B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CC9AFBB-B449-4721-A27F-27C5A4BD8AC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CC9AFBB-B449-4721-A27F-27C5A4BD8AC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CC9AFBB-B449-4721-A27F-27C5A4BD8AC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CC9AFBB-B449-4721-A27F-27C5A4BD8AC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA0C9C84-B23B-4654-A9AF-28C60521569D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA0C9C84-B23B-4654-A9AF-28C60521569D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA0C9C84-B23B-4654-A9AF-28C60521569D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA0C9C84-B23B-4654-A9AF-28C60521569D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65D28A28-6936-44C5-9812-E1100831C79A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65D28A28-6936-44C5-9812-E1100831C79A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65D28A28-6936-44C5-9812-E1100831C79A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65D28A28-6936-44C5-9812-E1100831C79A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B527B3A1-1845-4D34-B5E3-F7EB8C44C991}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B527B3A1-1845-4D34-B5E3-F7EB8C44C991}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B527B3A1-1845-4D34-B5E3-F7EB8C44C991}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B527B3A1-1845-4D34-B5E3-F7EB8C44C991}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

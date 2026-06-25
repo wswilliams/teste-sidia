@@ -1,0 +1,122 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.8fr);
+  gap: 20px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  color: #17232c;
+  font-size: 1.15rem;
+}
+
+.chart-box {
+  height: 320px;
+  margin-top: 18px;
+}
+
+.live-map {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  margin-top: 18px;
+  border: 1px solid #dbe5ea;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    #e9eff2;
+  background-size: 44px 44px;
+}
+
+.heat,
+.pin {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.heat {
+  background: rgba(215, 56, 38, 0.28);
+  filter: blur(2px);
+}
+
+.heat.one {
+  width: 96px;
+  height: 96px;
+  left: 22%;
+  top: 24%;
+}
+
+.heat.two {
+  width: 134px;
+  height: 134px;
+  right: 16%;
+  top: 30%;
+}
+
+.heat.three {
+  width: 78px;
+  height: 78px;
+  left: 48%;
+  bottom: 16%;
+}
+
+.pin {
+  width: 18px;
+  height: 18px;
+  left: 53%;
+  top: 46%;
+  background: #0f5f79;
+  box-shadow: 0 0 0 10px rgba(15, 95, 121, 0.18);
+}
+
+dl {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf2f5;
+}
+
+dt {
+  color: #637381;
+}
+
+dd {
+  margin: 0;
+  color: #17232c;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .metrics,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .metrics,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

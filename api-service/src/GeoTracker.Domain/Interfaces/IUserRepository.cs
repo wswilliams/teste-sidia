@@ -1,0 +1,11 @@
+using GeoTracker.Domain.Entities;
+
+namespace GeoTracker.Domain.Interfaces;
+
+public interface IUserRepository
+{
+    Task CreateAsync(User user, CancellationToken cancellationToken);
+    Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken);
+    Task<User?> GetByIdAsync(string id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<User>> GetAllAsync(CancellationToken cancellationToken);
+}

@@ -1,0 +1,59 @@
+<section class="page">
+  <geo-page-header title="Dashboard executivo">
+    <a mat-flat-button routerLink="/users">
+      <mat-icon>group</mat-icon>
+      Ver usuários
+    </a>
+  </geo-page-header>
+
+  @if (metrics(); as item) {
+    <section class="metrics">
+      <geo-stat-card icon="group" label="Total de usuários" [value]="item.totalUsers" hint="Base monitorada" />
+      <geo-stat-card icon="radio_button_checked" label="Usuários online" [value]="item.onlineUsers" hint="Estimativa operacional" />
+      <geo-stat-card icon="my_location" label="Posições hoje" [value]="item.positionsToday" hint="Eventos recebidos hoje" />
+      <geo-stat-card icon="timeline" label="Média de movimentação" [value]="item.averageMovement" hint="Eventos por dia ativo" />
+    </section>
+
+    <section class="grid">
+      <article class="section chart-section">
+        <div class="section-title">
+          <div>
+            <h2>Movimentações por dia</h2>
+            <p class="muted">Leitura temporal das posições recebidas</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas #movementChart></canvas>
+        </div>
+      </article>
+
+      <article class="section live-section">
+        <h2>Atividade recente</h2>
+        <div class="live-map">
+          <span class="heat one"></span>
+          <span class="heat two"></span>
+          <span class="heat three"></span>
+          <span class="pin"></span>
+        </div>
+        <dl>
+          <div>
+            <dt>Total de posições</dt>
+            <dd>{{ item.totalPositions }}</dd>
+          </div>
+          <div>
+            <dt>Última localização</dt>
+            <dd>{{ lastLocationLabel() | dateTime }}</dd>
+          </div>
+          <div>
+            <dt>Usuários ativos</dt>
+            <dd>{{ item.activeUsers }}</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+  } @else {
+    <section class="section">
+      <p class="muted">Carregando indicadores...</p>
+    </section>
+  }
+</section>

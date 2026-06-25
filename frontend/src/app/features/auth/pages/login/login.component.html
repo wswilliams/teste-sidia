@@ -1,0 +1,85 @@
+<main class="login-page">
+  <section class="panel">
+    <div class="brand">
+      <mat-icon>travel_explore</mat-icon>
+      <span>GeoTracker</span>
+    </div>
+
+    <h1>Monitoramento inteligente de rotas</h1>
+    <p class="muted">Entre para acompanhar usuários, deslocamentos, intensidade geográfica e atividade temporal.</p>
+
+    @if (state.mode() === 'login') {
+      <form [formGroup]="loginForm" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Senha</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="current-password">
+        </mat-form-field>
+
+        @if (state.error()) {
+          <p class="error">{{ state.error() }}</p>
+        }
+
+        <button mat-flat-button type="submit" [disabled]="state.loading()">
+          <mat-icon>login</mat-icon>
+          {{ state.loading() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+
+      <p class="toggle-mode">
+        Não tem uma conta?
+        <button mat-button type="button" (click)="state.toggleMode()">Cadastre-se</button>
+      </p>
+    } @else {
+      <form [formGroup]="registerForm" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Nome</mat-label>
+          <input matInput type="text" formControlName="name" autocomplete="name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Senha</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password">
+        </mat-form-field>
+
+        @if (state.error()) {
+          <p class="error">{{ state.error() }}</p>
+        }
+
+        <button mat-flat-button type="submit" [disabled]="state.loading()">
+          <mat-icon>person_add</mat-icon>
+          {{ state.loading() ? 'Cadastrando...' : 'Criar conta' }}
+        </button>
+      </form>
+
+      <p class="toggle-mode">
+        Já tem uma conta?
+        <button mat-button type="button" (click)="state.toggleMode()">Entrar</button>
+      </p>
+    }
+  </section>
+
+  <section class="insight">
+    <div>
+      <strong>Heatmap</strong>
+      <span>concentração espacial</span>
+    </div>
+    <div>
+      <strong>Timeline</strong>
+      <span>sequência temporal</span>
+    </div>
+    <div>
+      <strong>Rota</strong>
+      <span>deslocamento visual</span>
+    </div>
+  </section>
+</main>

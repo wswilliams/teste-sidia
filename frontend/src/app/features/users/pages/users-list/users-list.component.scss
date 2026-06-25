@@ -1,0 +1,40 @@
+.table-section {
+  display: grid;
+  gap: 14px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+mat-form-field {
+  width: min(420px, 100%);
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid #dbe5ea;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  min-width: 820px;
+}
+
+th {
+  color: #50616d;
+  font-weight: 700;
+}
+
+.actions {
+  text-align: right;
+}
+
+.empty {
+  margin: 24px 0;
+  color: #637381;
+  text-align: center;
+}
